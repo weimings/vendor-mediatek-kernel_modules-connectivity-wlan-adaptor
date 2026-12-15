@@ -219,6 +219,17 @@ uint8_t get_pre_cal_status(void)
 	return pre_cal_ongoing;
 }
 EXPORT_SYMBOL(get_pre_cal_status);
+#else
+/*
+ * atom (MT6873, connac1x/WMT): gen4m calls get_wifi_process_status() from
+ * glResetTrigger() for every chip generation. connac1x does not track writes
+ * (write_processing is never set here), so report "not writing".
+ */
+int32_t get_wifi_process_status(void)
+{
+	return 0;
+}
+EXPORT_SYMBOL(get_wifi_process_status);
 #endif
 
 int32_t update_wr_mtx_down_up_status(uint8_t ucDownUp, uint8_t ucIsBlocking)
